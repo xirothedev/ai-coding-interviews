@@ -61,7 +61,7 @@ Before opening a Pull Request, verify that your case includes:
 
 ## Local Quality Checks, Pre-Commit Hooks & Commit Conventions
 
-This repository uses **[Bun](https://bun.sh)** (`>= 1.4.4`), **Husky**, **`lint-staged`**, and **`commitlint`** to enforce formatting, type checking, link/rubric integrity, and Conventional Commits automatically before every commit and pull request:
+This repository uses **[Bun](https://bun.sh)** (`>= 1.4.4`), **Husky**, **`lint-staged`**, and **`commitlint`**. The pre-commit hook runs only the fast staged gates (formatting and Conventional Commits); type checking and the repository integrity suite run in CI on every pull request:
 
 ```bash
 # Install devDependencies and activate Husky git hooks (.husky/pre-commit & .husky/commit-msg)
