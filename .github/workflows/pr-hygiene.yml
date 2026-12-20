@@ -6,7 +6,7 @@ on:
   pull_request_target:
     types: [opened, edited, synchronize, reopened]
   schedule:
-    - cron: "17 3 * * *"
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,4 +20,5 @@ concurrency:
 
 jobs:
   hygiene:
+    timeout-minutes: 10
     uses: The-Resonance-Team/.github/.github/workflows/pr-hygiene.yml@v1

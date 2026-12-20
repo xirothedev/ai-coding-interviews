@@ -1,9 +1,9 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
-const ROOT = resolve(import.meta.dir, "..");
-const SCAN_DIRS = [join(ROOT, "cases"), join(ROOT, "docs"), join(ROOT, "wiki")];
-const ROOT_FILES = [join(ROOT, "README.md")];
+const ROOT = resolve(import.meta.dir, '..');
+const SCAN_DIRS = [join(ROOT, 'cases'), join(ROOT, 'docs'), join(ROOT, 'wiki')];
+const ROOT_FILES = [join(ROOT, 'README.md')];
 
 function getMarkdownFilesInDir(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -12,7 +12,7 @@ function getMarkdownFilesInDir(dir: string): string[] {
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...getMarkdownFilesInDir(fullPath));
-    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
       results.push(fullPath);
     }
   }
@@ -35,12 +35,12 @@ function extractGithubRepos(files: string[]): Map<string, string[]> {
   const repoRegex = /https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/g;
 
   for (const file of files) {
-    const content = readFileSync(file, "utf8");
+    const content = readFileSync(file, 'utf8');
     for (const match of content.matchAll(repoRegex)) {
-      const rawRepo = match[1]?.replace(/\.git$/, "").replace(/[).,;]+$/, "");
+      const rawRepo = match[1]?.replace(/\.git$/, '').replace(/[).,;]+$/, '');
       if (!rawRepo) continue;
       const existing = repoToFiles.get(rawRepo) ?? [];
-      const relFile = file.replace(`${ROOT}/`, "");
+      const relFile = file.replace(`${ROOT}/`, '');
       if (!existing.includes(relFile)) {
         existing.push(relFile);
       }
@@ -64,18 +64,18 @@ async function main() {
     const apiUrl = `https://api.github.com/repos/${repo}`;
     const webUrl = `https://github.com/${repo}`;
     const headers: Record<string, string> = {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "ai-coding-interviews-repo-checker",
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'ai-coding-interviews-repo-checker',
     };
     if (token) {
       headers.Authorization = `Bearer ${token}`;
     }
 
     try {
-      const res = await fetch(apiUrl, { method: "GET", redirect: "follow", headers });
+      const res = await fetch(apiUrl, { method: 'GET', redirect: 'follow', headers });
       if (!res.ok) {
         failures.push(
-          `${webUrl} returned HTTP ${res.status} (referenced in: ${referencedBy.join(", ")})`,
+          `${webUrl} returned HTTP ${res.status} (referenced in: ${referencedBy.join(', ')})`,
         );
       } else {
         console.log(`  [OK] ${webUrl}`);
@@ -83,13 +83,13 @@ async function main() {
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       failures.push(
-        `${webUrl} failed to fetch: ${message} (referenced in: ${referencedBy.join(", ")})`,
+        `${webUrl} failed to fetch: ${message} (referenced in: ${referencedBy.join(', ')})`,
       );
     }
   }
 
   if (failures.length > 0) {
-    console.error("\nBroken or unreachable external repositories detected:");
+    console.error('\nBroken or unreachable external repositories detected:');
     for (const failure of failures) {
       console.error(`  - ${failure}`);
     }

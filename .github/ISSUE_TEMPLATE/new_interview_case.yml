@@ -1,7 +1,7 @@
-name: "🆕 Propose New AI Coding Interview Case"
-description: "Suggest a real open-source GitHub repository and scenario for an Easy, Medium, or Hard AI-enabled coding interview case."
-title: "[Case Proposal] <Level>: <Short Descriptive Title>"
-labels: ["case-proposal", "triage"]
+name: '🆕 Propose New AI Coding Interview Case'
+description: 'Suggest a real open-source GitHub repository and scenario for an Easy, Medium, or Hard AI-enabled coding interview case.'
+title: '[Case Proposal] <Level>: <Short Descriptive Title>'
+labels: ['case-proposal', 'triage']
 body:
   - type: markdown
     attributes:
@@ -23,17 +23,17 @@ body:
     attributes:
       label: Task Archetype
       options:
-        - "Archetype 1: Bugfix + Feature Extension (Meta CoderPad Style)"
-        - "Archetype 2: Legacy Refactoring & Performance Optimization (Toy vs. Prod Scale)"
-        - "Archetype 3: System Component Integration (Strict Cross-Module Contracts)"
-        - "Archetype 4: Code Review & AI Hallucination Rescue (Fixing AI-Slop PR)"
+        - 'Archetype 1: Bugfix + Feature Extension (Meta CoderPad Style)'
+        - 'Archetype 2: Legacy Refactoring & Performance Optimization (Toy vs. Prod Scale)'
+        - 'Archetype 3: System Component Integration (Strict Cross-Module Contracts)'
+        - 'Archetype 4: Code Review & AI Hallucination Rescue (Fixing AI-Slop PR)'
     validations:
       required: true
   - type: input
     id: github_repo
     attributes:
       label: Target Open-Source GitHub Repository URL (and optional Commit/Tag)
-      placeholder: "https://github.com/encode/httpx (or emilybache/GildedRose-Refactoring-Kata)"
+      placeholder: 'https://github.com/encode/httpx (or emilybache/GildedRose-Refactoring-Kata)'
     validations:
       required: true
   - type: checkboxes

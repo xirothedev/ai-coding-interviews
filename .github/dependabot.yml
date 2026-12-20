@@ -1,30 +1,29 @@
 # Dependabot baseline - see The-Resonance-Team/.github rules/dependabot.md.
 version: 2
 
+# All version bumps (major, minor, and patch) share one weekly PR.
+multi-ecosystem-groups:
+  dependencies:
+    open-pull-requests-limit: 5
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    labels:
+      - 'dependencies'
+      - 'automated'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+
 updates:
-  - package-ecosystem: "bun"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    groups:
-      minor-and-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    labels: ["dependencies", "automated"]
-    commit-message:
-      prefix: "chore"
-    open-pull-requests-limit: 5
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    groups:
-      minor-and-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    labels: ["dependencies", "automated"]
-    commit-message:
-      prefix: "ci"
-    open-pull-requests-limit: 5
+  # package.json dependencies - "bun" because this repo commits bun.lock.
+  - package-ecosystem: 'bun'
+    directory: '/'
+    patterns: ['*']
+    multi-ecosystem-group: 'dependencies'
+
+  # action refs in .github/workflows (pinned through actions.lock)
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    patterns: ['*']
+    multi-ecosystem-group: 'dependencies'
