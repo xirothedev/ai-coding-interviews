@@ -18,6 +18,7 @@ concurrency:
   group: pr-hygiene-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
+
 jobs:
   hygiene:
     uses: The-Resonance-Team/.github/.github/workflows/pr-hygiene.yml@v1
